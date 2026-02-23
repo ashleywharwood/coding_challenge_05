@@ -27,9 +27,40 @@ function calculateOvertimePay(rate, hours) {
     }
 }
 
-// Gross Pay Calculation (Tax Deduction)
-function calculateGrossPay(rate, hours) {
-   return grossPay * 0.15;
+// Tax Calculation (tax rate of 15%)
+
+function calculateTaxes(grossPay) {
+    return grossPay * 0.15;
 }
+
+// Display Payroll Information 
+
+function processPayroll(employee) {
+    let basePay = calculateBasePay(employee.hourlyRate, employee.hoursWorked);
+
+    let overtimePay = calculateOvertimePay(employee.hourlyRate, employee.hoursWorked);
+
+    let grossPay = basePay + overtimePay;
+
+    let taxAmount = calculateTaxes(grossPay);
+
+    let netPay = grossPay - taxAmount;
+
+    return {
+        name: employee.name,
+        basePay: basePay,
+        overtimePay: overtimePay,
+        grossPay: grossPay,
+        netPay: netPay 
+    };
+}
+
+// Loop through employees and display payroll information
+
+for (let employee of employees) {
+    console.log(processPayroll(employee));
+}
+
+
 
 
