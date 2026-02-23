@@ -1,0 +1,1 @@
+This is a payroll toolkit built using JavaScript functions to automate salary, tax, and overtime calculations. Reusable functions for calculating base pay (up to 40 hours), time-and-a-half overtime, and 15% tax deductions were defined. Then those functions were used to process a small array of employee records and generate a full payroll report.
